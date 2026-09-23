@@ -1,0 +1,16 @@
+/* Decorative icons move only when their parent is actionable. */
+:is(button, a) :is(.action-icon, svg):not(.action-icon svg) {
+  display: inline-block;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(button, a):hover:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) :is(.action-icon, svg):not(.action-icon svg) { transform: scale(1.08); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(button, a):focus-visible:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) :is(.action-icon, svg):not(.action-icon svg) { transform: scale(1.08); }
+  :is(button, a):active:not(:disabled, [aria-disabled="true"], [aria-busy="true"]) :is(.action-icon, svg):not(.action-icon svg) { transform: scale(0.96); }
+}
+[data-icon-motion="off"], [data-icon-motion="off"] * { transform: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  :is(button, a) :is(.action-icon, svg) { transform: none !important; transition: none !important; }
+}
